@@ -88,14 +88,6 @@ Una suite **open source y local-first** para trabajar con calma: tu tiempo, tus 
 
 ---
 
-### 📊 Actividad
-
-<p align="center">
-  <img src="assets/actividad.svg" alt="Contribuciones del último año y resumen de actividad" width="100%"/>
-</p>
-
----
-
 <div align="center">
 
 **¿Tu empresa quiere que la IA trabaje en la operación, más allá de un chatbot? Hablemos.**
