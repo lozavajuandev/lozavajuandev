@@ -1,0 +1,38 @@
+name: Actividad
+
+on:
+  schedule:
+    - cron: "0 11 * * *" # todos los días, 6:00 a. m. en Colombia
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [actividad.json, scripts/actividad.mjs, .github/workflows/actividad.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actividad
+  cancel-in-progress: true
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generar assets/actividad.svg
+        run: node scripts/actividad.mjs assets/actividad.svg
+        env:
+          GH_TOKEN: ${{ secrets.ACTIVIDAD_TOKEN || github.token }}
+          GH_USER: ${{ github.repository_owner }}
+      - name: Guardar si cambió
+        run: |
+          git add assets/actividad.svg
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualiza la gráfica de actividad"
+          git push
